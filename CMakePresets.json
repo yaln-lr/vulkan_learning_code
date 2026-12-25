@@ -1,0 +1,47 @@
+{
+    "version": 3,
+    "cmakeMinimumRequired": {
+        "major": 3,
+        "minor": 20,
+        "patch": 0
+    },
+    "configurePresets": [
+        {
+            "name": "mingw-debug",
+            "displayName": "MinGW UCRT64 Debug",
+            "generator": "Ninja",
+            "binaryDir": "${sourceDir}/build",
+            "cacheVariables": {
+                "CMAKE_BUILD_TYPE": "Debug",
+                "CMAKE_CXX_COMPILER": "D:/msys64/ucrt64/bin/g++.exe",
+                "CMAKE_MAKE_PROGRAM": "D:/QT6/Tools/Ninja/ninja.exe",
+                "CMAKE_PREFIX_PATH": "D:/QT6/6.11.0/mingw_64",
+                "VULKAN_SDK": "D:/VulkanSDK/1.4.341.1"
+            },
+            "environment": {
+                "VULKAN_SDK": "D:/VulkanSDK/1.4.341.1",
+                "VK_LAYER_PATH": "D:/VulkanSDK/1.4.341.1/Bin",
+                "PATH": "D:/msys64/ucrt64/bin;D:/QT6/6.11.0/mingw_64/bin;D:/VulkanSDK/1.4.341.1/Bin;D:/QT6/Tools/Ninja;$penv{PATH}"
+            }
+        },
+        {
+            "name": "mingw-release",
+            "displayName": "MinGW UCRT64 Release",
+            "inherits": "mingw-debug",
+            "binaryDir": "${sourceDir}/build-release",
+            "cacheVariables": {
+                "CMAKE_BUILD_TYPE": "Release"
+            }
+        }
+    ],
+    "buildPresets": [
+        {
+            "name": "mingw-debug",
+            "configurePreset": "mingw-debug"
+        },
+        {
+            "name": "mingw-release",
+            "configurePreset": "mingw-release"
+        }
+    ]
+}
